@@ -1,6 +1,7 @@
 # EXP-3-B-Automatic-street-light-systems-using-LDR-sensor
 
 ## Aim: 
+To design and simulate an automatic street light system using Arduino and LDR sensor that controls lights based on ambient light levels. 
 
 ## Hardware / Software Tools required:
 
@@ -11,6 +12,7 @@
 	Photoresistor
   
 ## Circuit Diagram:
+<img width="731" height="458" alt="image" src="https://github.com/user-attachments/assets/20def773-baa5-4081-be8f-612e07b90eed" />
 
 
 ## Theory :
@@ -65,11 +67,37 @@ o	The middle point (between LDR and resistor) connects to the Arduino analog inp
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## Code:
-
+	const int LEDPin=13;
+	const int LDRPin=A0;
+	void setup()
+	{
+	  Serial.begin(9600);
+	  pinMode(LEDPin,OUTPUT);
+	  pinMode(LDRPin,INPUT);
+	}
+	void loop()
+	{
+	  int LDRStatus=analogRead(LDRPin);
+	  if(LDRStatus<=500)
+	  {
+	    digitalWrite(LEDPin,HIGH);
+	    Serial.print("Current Light Intensity Value is -");
+	    Serial.println(LDRStatus);
+	  }
+	  else
+	  {
+	    digitalWrite(LEDPin, LOW);
+	    Serial.print("Current Light Intensity Value is -");
+	    Serial.println(LDRStatus);
+	  }
+	}
 
 
 ## Output:
- 
+<img width="872" height="593" alt="image" src="https://github.com/user-attachments/assets/d4a71113-0480-42bc-86db-ab7945466410" />
+<img width="843" height="562" alt="image" src="https://github.com/user-attachments/assets/497eac5d-2091-4d7f-9e58-6902b764f8e5" />
+
 
 
 ## Result:
+Thus measure the LDR Sensor using Photoresistor with Arduino UNO Board/ESP-32 using Tinker CAD has been Verified Successfully.
